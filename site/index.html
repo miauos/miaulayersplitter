@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Miau Layer Splitter: every detail, every layer, separated</title>
+<meta name="description" content="Transform any character into individually separated layers with the power of AI. A Windows app that exports hair strands, eyes, clothes and accessories as transparent PNG files.">
+<link rel="canonical" href="{{SITE_URL}}">
+<meta name="theme-color" content="#090b18">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Miau Layer Splitter">
+<meta property="og:title" content="Every detail. Every layer. Separated.">
+<meta property="og:description" content="Transform any character into individually separated layers with the power of AI.">
+<meta property="og:url" content="{{SITE_URL}}">
+<meta property="og:image" content="{{SITE_URL}}img/social.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A cat-eared character fanned out into separate layers">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/favicon.ico" sizes="48x48">
+<link rel="icon" href="img/icon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<link rel="preload" href="fonts/host-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/style.css?v={{HASH}}">
+<script>document.documentElement.classList.add('js')</script>
+<script type="application/json" id="site-config">{{CONFIG_JSON}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Miau Layer Splitter","applicationCategory":"MultimediaApplication","operatingSystem":"Windows 10, Windows 11","description":"Separates a character illustration into individual transparent PNG layers with local AI.","url":"{{SITE_URL}}","image":"{{SITE_URL}}img/icon-512.png"}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<svg width="0" height="0" aria-hidden="true" class="defs"><defs id="lenses"></defs></svg>
+
+<header class="nav glass" data-lens>
+  <a class="brand" href="#top" aria-label="Miau Layer Splitter, back to top"><img src="img/logo-96.webp" width="34" height="34" alt=""><span>Miau Layer Splitter</span></a>
+  <nav id="menu" aria-label="Main">
+    <i class="marker" aria-hidden="true"></i>
+    <a href="#features">Features</a>
+    <a href="#how">How it works</a>
+    <a href="#gallery">Gallery</a>
+    <a href="#download">Download</a>
+  </nav>
+  <a class="btn primary small" href="#download"><span>Download</span></a>
+  <button class="burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="Menu"><i></i><i></i></button>
+</header>
+
+<main id="main">
+  <section class="hero" id="top">
+    <canvas class="motes" aria-hidden="true"></canvas>
+    <div class="hero-copy">
+      <h1><span>Every detail.</span> <span>Every layer.</span> <span class="lit">Separated.</span></h1>
+      <p class="lead">Transform any character into individually separated layers with the power of AI.</p>
+      <div class="actions">
+        <a class="btn primary" href="#download"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0 4.5-4.5M12 15l-4.5-4.5M5 19.5h14"/></svg><span>Download for Windows</span></a>
+        <a class="btn" href="#features"><span>Explore Features</span></a>
+      </div>
+    </div>
+    <div class="hero-art">
+      <div class="slab" aria-hidden="true"></div>
+      <img class="poster" src="demo/poster.webp" width="900" height="1100" alt="A white-haired cat-eared character whose hair, jacket, skirt, legs and tail slide apart into separate layers" fetchpriority="high">
+      <canvas id="heroStage" aria-hidden="true"></canvas>
+      <p class="tag glass" id="heroTag" hidden></p>
+      <button class="round glass" id="heroPause" type="button" aria-label="Pause animation" hidden><svg viewBox="0 0 24 24"><path class="pause" d="M9 6v12M15 6v12"/><path class="play" d="M8.5 5.500v13l10-6.500z"/></svg></button>
+    </div>
+  </section>
+
+  <section class="magic" id="magic" aria-labelledby="magicTitle">
+    <header class="head reveal">
+      <h2 id="magicTitle">See the magic</h2>
+      <p>One drawing went in. The app exported these {{LAYERS}} layers, and this page shows the real files. Point at one to see its name, or drag to turn the stack.</p>
+    </header>
+    <div class="table reveal">
+      <div class="parts" id="parts" role="group" aria-label="Show layers">
+        <button type="button" data-g="" aria-pressed="true"><span>Everything</span><b>{{LAYERS}}</b></button>
+        <button type="button" data-g="hair" aria-pressed="false"><span>Hair strands</span><b>{{N_HAIR}}</b></button>
+        <button type="button" data-g="face" aria-pressed="false"><span>Eyes and face</span><b>{{N_FACE}}</b></button>
+        <button type="button" data-g="clothing" aria-pressed="false"><span>Clothes</span><b>{{N_CLOTHING}}</b></button>
+        <button type="button" data-g="body" aria-pressed="false"><span>Arms, legs and body</span><b>{{N_BODY}}</b></button>
+        <button type="button" data-g="accessories" aria-pressed="false"><span>Accessories</span><b>{{N_ACCESSORIES}}</b></button>
+      </div>
+      <div class="view" id="view">
+        <img id="originalPic" src="demo/original.webp" width="{{W}}" height="{{H}}" loading="lazy" alt="The original flat illustration: a white-haired cat-eared character in a navy jacket">
+        <canvas id="magicStage" role="img" aria-label="The same character as {{LAYERS}} separate layers in 3D"></canvas>
+        <p class="tag glass" id="magicTag" hidden></p>
+        <p class="sorry" id="magicSorry" hidden>The 3D view needs WebGL 2, which this browser does not offer.</p>
+      </div>
+      <div class="bar">
+        <div class="seg" id="mode" role="radiogroup" aria-label="View">
+          <i aria-hidden="true"></i>
+          <button type="button" role="radio" aria-checked="false" data-v="original">Original</button>
+          <button type="button" role="radio" aria-checked="true" data-v="layers">Layers</button>
+        </div>
+        <label class="slide"><span>Separation</span><input id="spread" type="range" min="0" max="100" value="70"></label>
+      </div>
+    </div>
+  </section>
+
+  <section class="features" id="features" aria-labelledby="featTitle">
+    <header class="head reveal">
+      <h2 id="featTitle">Made for the smallest parts</h2>
+      <p>Everything below was cut from the same drawing by the app.</p>
+    </header>
+    <div class="grid">
+      <article class="card c-ai reveal">
+        <div class="wipe" data-wipe>
+          <img src="demo/original.webp" width="{{W}}" height="{{H}}" loading="lazy" alt="Original illustration">
+          <img class="over" src="demo/map.webp" width="{{W}}" height="{{H}}" loading="lazy" alt="The same illustration with every separated layer in its own colour">
+          <i aria-hidden="true"></i>
+        </div>
+        <div class="txt"><h3>AI Character Separation</h3><p>Finds the parts of a character on its own: hair, face, clothes, limbs, accessories. Each colour here is one layer.</p></div>
+      </article>
+      <article class="card c-detail reveal">
+        <div class="strands" data-strands aria-hidden="true"></div>
+        <div class="txt"><h3>Extreme Detail</h3><p>Small details get their own layer, down to individual strands of hair.</p></div>
+      </article>
+      <article class="card c-png reveal">
+        <div class="checker" data-solo aria-hidden="true"><canvas></canvas><span></span></div>
+        <div class="txt"><h3>Transparent PNG Export</h3><p>Every element is a PNG with real transparency, on the original canvas size, so it lines up when you import it.</p></div>
+      </article>
+      <article class="card c-recon reveal">
+        <div class="recon" data-recon>
+          <img src="demo/cut.webp" loading="lazy" alt="The face with holes where the fringe used to cover it">
+          <img class="over" src="demo/full.webp" loading="lazy" alt="The same face with the covered areas painted in">
+          <div class="seg mini" role="radiogroup" aria-label="Hidden areas"><i aria-hidden="true"></i><button type="button" role="radio" aria-checked="false" data-v="cut">Cut out</button><button type="button" role="radio" aria-checked="true" data-v="full">Reconstructed</button></div>
+        </div>
+        <div class="txt"><h3>Smart Reconstruction</h3><p>Lift the fringe and there is a face behind it. Hidden parts are painted in, so pieces can move without leaving holes.</p></div>
+      </article>
+      <article class="card c-zip reveal">
+        <div class="tree" aria-label="Contents of the exported ZIP">
+          <p class="root"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7.5a2 2 0 0 1 2-2h3.600l2 2.200H18a2 2 0 0 1 2 2v7.300a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/></svg>character_layers.zip</p>
+          <ul>{{TREE}}</ul>
+        </div>
+        <div class="txt"><h3>ZIP Export</h3><p>All layers in one ZIP, sorted into folders with clear names and a JSON file with their order and position.</p></div>
+      </article>
+      <article class="card c-win reveal">
+        <img src="img/app-inspect.webp" width="1360" height="860" loading="lazy" alt="Miau Layer Splitter on Windows with one layer selected">
+        <div class="txt"><h3>Windows Application</h3><p>A standalone app. It runs on your own PC, your art stays there, and it needs no other software.</p></div>
+      </article>
+    </div>
+  </section>
+
+  <section class="how" id="how" aria-labelledby="howTitle">
+    <header class="head reveal"><h2 id="howTitle">How it works</h2></header>
+    <ol class="steps">
+      <li class="reveal">
+        <div class="pic p-up" aria-hidden="true"><div class="dropzone"></div><img src="demo/original.webp" width="{{W}}" height="{{H}}" loading="lazy" alt=""></div>
+        <h3><b>01</b> Upload</h3><p>Import an image of your character. PNG, JPG and WEBP all work.</p>
+      </li>
+      <li class="reveal">
+        <div class="pic p-ai" aria-hidden="true"><img src="demo/original.webp" width="{{W}}" height="{{H}}" loading="lazy" alt=""><img class="over" src="demo/map.webp" width="{{W}}" height="{{H}}" loading="lazy" alt=""><i></i></div>
+        <h3><b>02</b> AI Separation</h3><p>The AI identifies and separates every element, then paints what was hidden.</p>
+      </li>
+      <li class="reveal">
+        <div class="pic p-out" aria-hidden="true"><div data-fan></div><div class="folder"><span>.zip</span></div></div>
+        <h3><b>03</b> Export</h3><p>Get a ZIP with all the individual layers, ready for your animation tool.</p>
+      </li>
+    </ol>
+  </section>
+
+  <section class="gallery" id="gallery" aria-labelledby="galTitle">
+    <header class="head reveal">
+      <h2 id="galTitle">Inside the app</h2>
+      <p>Screenshots of the character on this page going through the app.</p>
+    </header>
+    <div class="shots reveal" id="shots">
+      <div class="frame">
+        <img class="on" src="img/app-ready.webp" width="1360" height="860" loading="lazy" alt="The app with the illustration open, before separating">
+        <img src="img/app-busy.webp" width="1360" height="860" loading="lazy" alt="The app separating the character, with its progress">
+        <img src="img/app-exploded.webp" width="1360" height="860" loading="lazy" alt="The finished layers pulled apart, with the layer list on the right">
+        <img src="img/app-inspect.webp" width="1360" height="860" loading="lazy" alt="One layer selected and highlighted">
+      </div>
+      <div class="seg" role="radiogroup" aria-label="Screenshot"><i aria-hidden="true"></i>
+        <button type="button" role="radio" aria-checked="true">Open</button><button type="button" role="radio" aria-checked="false">Separate</button><button type="button" role="radio" aria-checked="false">Explode</button><button type="button" role="radio" aria-checked="false">Inspect</button>
+      </div>
+    </div>
+    <div class="sheet reveal">
+      <div class="sheet-top"><h3>All {{LAYERS}} layers, one by one</h3><p id="sheetName" aria-live="off">Point at a layer</p></div>
+      <canvas id="sheet" data-count="{{LAYERS}}" role="img" aria-label="Contact sheet with all {{LAYERS}} exported layers"></canvas>
+    </div>
+  </section>
+
+  <section class="download" id="download" aria-labelledby="dlTitle">
+    <div class="offer glass reveal">
+      <canvas id="offerStage" aria-hidden="true"></canvas>
+      <div class="offer-copy">
+        <h2 id="dlTitle">Ready to separate everything?</h2>
+        <p class="lead">Take your character animation workflow to another level.</p>
+        <a class="btn primary big" id="getButton" href="{{RELEASES_URL}}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0 4.5-4.5M12 15l-4.5-4.5M5 19.5h14"/></svg><span>Download for Windows</span></a>
+        <div class="release" id="release" data-state="loading" aria-live="polite">
+          <p class="status"><i aria-hidden="true"></i><strong id="releaseTitle">Checking the latest version</strong></p>
+          <p id="releaseText">Asking GitHub for the newest release.</p>
+          <dl>
+            <div><dt>Current version</dt><dd id="relVersion"></dd></div>
+            <div><dt>Updated</dt><dd id="relDate"></dd></div>
+            <div><dt>Download size</dt><dd id="relSize"></dd></div>
+          </dl>
+          <ul id="relFiles" hidden></ul>
+          <a class="more" id="relNotes" href="{{RELEASES_URL}}">Release notes</a>
+        </div>
+      </div>
+    </div>
+    <dl class="needs reveal">
+      <div><dt>Windows</dt><dd>Windows 10 (version 1809 or later) or Windows 11, 64-bit</dd></div>
+      <div><dt>Graphics card</dt><dd>NVIDIA with 8 GB of video memory recommended. Without one the app uses the processor, which can take hours per image.</dd></div>
+      <div><dt>Memory</dt><dd>16 GB of RAM</dd></div>
+      <div><dt>Disk</dt><dd>{{DISK}} GB free, including {{MODELS}} GB of AI models downloaded once on first start</dd></div>
+      <div><dt>Best with</dt><dd>Anime and illustrated characters, one per image, on a simple background</dd></div>
+    </dl>
+  </section>
+</main>
+
+<footer>
+  <a class="brand" href="#top"><img src="img/logo-96.webp" width="34" height="34" alt=""><span>Miau Layer Splitter</span></a>
+  <nav aria-label="Footer"><a href="#features">Features</a><a href="#how">How it works</a><a href="#gallery">Gallery</a><a href="{{REPO_URL}}">GitHub</a><a href="{{RELEASES_URL}}">Releases</a></nav>
+  <p>The character on this page is an original, made with AI for this demo.</p>
+</footer>
+<script type="module" src="js/main.js?v={{HASH}}" onerror="document.documentElement.classList.remove('js')"></script>
+</body>
+</html>
